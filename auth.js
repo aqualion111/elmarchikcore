@@ -1,4 +1,3 @@
-// СИСТЕМА НЕОБЯЗАТЕЛЬНОЙ РЕГИСТРАЦИИ / ПРОФИЛЯ
 document.addEventListener('DOMContentLoaded', () => {
     const profileBar = document.createElement('div');
     profileBar.className = 'profile-widget';
@@ -49,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const formView = document.getElementById('auth-form-view');
     const loggedView = document.getElementById('auth-logged-view');
 
-    // Сжатие аватарки до 150x150, чтобы легко сохранялась в браузере
     document.getElementById('reg-ava-file').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
