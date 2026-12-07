@@ -18,7 +18,6 @@ if (music) {
     });
 }
 
-// 2. ХРАНИЛИЩЕ РЕАКЦИЙ И КОММЕНТОВ
 const galleryGrid = document.getElementById('gallery-grid');
 let reactionsDB = JSON.parse(localStorage.getItem('elmar_photo_reactions') || '{}');
 let myReactions = JSON.parse(localStorage.getItem('elmar_my_photo_reacts') || '{}');
@@ -71,7 +70,6 @@ function refreshAllCardsUI() {
         if (cCount) cCount.innerText = stats.comments.length;
     });
 }
-// 3. ЛАЙТБОКС С КОММЕНТАРИЯМИ
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
 const lbCaption = document.getElementById('lb-caption');
@@ -218,7 +216,6 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' && document.activeElement.tagName !== 'INPUT') openLightbox(currentIndex - 1);
 });
 
-// 4. ЗАГРУЗКА СВОИХ ФОТОК В ГАЛЕРЕЮ
 const photoInput = document.getElementById('photo-upload');
 const fileChosen = document.getElementById('file-chosen');
 const authorInput = document.getElementById('photo-author-input');
