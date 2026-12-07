@@ -178,6 +178,14 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-document.getElementById('anapa-btn')?.addEventListener('click', () => anapaModal.classList.remove('hidden'));
-document.getElementById('close-modal')?.addEventListener('click', () => anapaModal.classList.add('hidden'));
-anapaModal?.addEventListener('click', (e) => { if (e.target === anapaModal) anapaModal.classList.add('hidden'); });
+document.getElementById('anapa-btn')?.addEventListener('click', () => {
+    anapaModal.classList.remove('hidden');
+});
+
+document.getElementById('close-modal')?.addEventListener('click', () => {
+    anapaModal.classList.add('hidden');
+});
+
+anapaModal?.addEventListener('click', (e) => {
+    if (e.target === anapaModal) anapaModal.classList.add('hidden');
+});
