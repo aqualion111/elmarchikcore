@@ -1,4 +1,3 @@
-// 1. ПЛЕЕР (без кнопки стоп)
 const playlist = [
     { title: "Chill Vibe #1", file: "chill1.mp3" },
     { title: "Night Lo-Fi #2", file: "chill2.mp3" },
@@ -45,7 +44,6 @@ if (music) {
     });
 }
 
-// 2. УБЕГАЮЩАЯ КНОПКА И ЛАЙК (с твоим текстом)
 const runawayBtn = document.getElementById('runaway-btn');
 const excuses = [
     "Бич",
@@ -73,7 +71,6 @@ if (likeBtn) {
     });
 }
 
-// 3. ГОЛОСОВАНИЕ (1 ГОЛОС НА ЧЕЛОВЕКА)
 const voteCards = document.querySelectorAll('.vote-card');
 let myChoice = localStorage.getItem('elmar_my_vote') || null;
 
@@ -111,8 +108,6 @@ voteCards.forEach(card => {
     });
 });
 
-// 4. СТЕНА ПОЧЕТА
-// 4. СТЕНА ПОЧЕТА (с аватарками и удалением комментов)
 const wallList = document.getElementById('wall-list');
 const wallSend = document.getElementById('wall-send');
 if (wallList && wallSend) {
@@ -126,7 +121,6 @@ if (wallList && wallSend) {
             const div = document.createElement('div');
             div.className = 'wall-item';
             const avaHtml = p.ava ? `<img src="${p.ava}" class="comment-ava">` : '';
-            // Кнопка удаления доступна автору коммента или если коммент написан без аккаунта
             const canDelete = !p.uid || (user && user.uid === p.uid);
             const delBtnHtml = canDelete ? `<button class="del-comment-btn" data-idx="${index}" title="Удалить">✕</button>` : '';
 
@@ -167,7 +161,6 @@ if (wallList && wallSend) {
 }
 
 
-// 5. МОДАЛКА АНАПА 2010 И ЗАГОЛОВОК (с твоим текстом)
 const title = document.getElementById('animated-title');
 const anapaModal = document.getElementById('anapa-modal');
 const returnPhrases = [
