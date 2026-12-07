@@ -339,3 +339,18 @@
             if (!file) { alert('Сначала выбери фотку!'); return; }
             const caption = document.getElementById('photo-caption-input').value.trim() || 'Секретный материал';
             const author = document.getElementById('photo-author-input').value.trim();
+            const reader = new FileReader();
+            reader.onload = function(e) {
+            const newId = 'user_photo_' + Date.now();
+            appendPhotoCard(newId, e.target.result, caption, getCards().length + 1, author);
+refreshAllCardsUI();
+try {
+userPhotos.push({ id: newId, src: e.target.result, caption, author });
+localStorage.setItem('elmar_user_photos', JSON.stringify(userPhotos));
+} catch (err) {}
+photoInput.value = '';
+document.getElementById('photo-caption-input').value = '';
+fileChosen.innerText = 'Файл не выбран';
+};
+reader.readAsDataURL(file);
+});
