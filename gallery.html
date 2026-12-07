@@ -34,7 +34,6 @@
                 <div class="photo-info">
                     <span class="photo-num">#01</span>
                     <p>Какой он сука сладкий в этих очках.</p>
-                    
                     <div class="card-reactions">
                         <button class="react-btn" data-type="like">👍 <span class="r-count">0</span></button>
                         <button class="react-btn" data-type="dislike">👎 <span class="r-count">0</span></button>
@@ -50,7 +49,6 @@
                 <div class="photo-info">
                     <span class="photo-num">#02</span>
                     <p>На могильную плиту пойдет.</p>
-                    
                     <div class="card-reactions">
                         <button class="react-btn" data-type="like">👍 <span class="r-count">0</span></button>
                         <button class="react-btn" data-type="dislike">👎 <span class="r-count">0</span></button>
@@ -66,7 +64,6 @@
                 <div class="photo-info">
                     <span class="photo-num">#03</span>
                     <p>Придавила хуйня какая-то</p>
-                    
                     <div class="card-reactions">
                         <button class="react-btn" data-type="like">👍 <span class="r-count">0</span></button>
                         <button class="react-btn" data-type="dislike">👎 <span class="r-count">0</span></button>
@@ -82,7 +79,6 @@
                 <div class="photo-info">
                     <span class="photo-num">#04</span>
                     <p>Информацию обрабатывает</p>
-                    
                     <div class="card-reactions">
                         <button class="react-btn" data-type="like">👍 <span class="r-count">0</span></button>
                         <button class="react-btn" data-type="dislike">👎 <span class="r-count">0</span></button>
@@ -98,7 +94,6 @@
                 <div class="photo-info">
                     <span class="photo-num">#05</span>
                     <p>Финальный босс суеты</p>
-                    
                     <div class="card-reactions">
                         <button class="react-btn" data-type="like">👍 <span class="r-count">0</span></button>
                         <button class="react-btn" data-type="dislike">👎 <span class="r-count">0</span></button>
@@ -110,10 +105,10 @@
             </div>
 
         </section>
-        
+
         <section class="fun-box">
-            <h3>📸 ПРЕДЛОЖИТЬ СВОЙ ВАРИАНТ ФОТОК</h3>
-            <p class="fun-desc">Загрузи свою фотку</p>
+            <h3>📸 ПРЕДЛОЖИТЬ СВОЙ КОМПРОМАТ В АРХИВ</h3>
+            <p class="fun-desc">Загрузи угарную фотку с Эльмаром — она сразу появится в галерее, и пацаны смогут её оценить</p>
             <div class="upload-form">
                 <div class="file-row">
                     <label for="photo-upload" class="file-label">📁 Выбрать фото</label>
@@ -133,10 +128,10 @@
 
     <div class="ticker-wrap bottom-ticker">
         <div class="ticker">
+            ТАНЦУЮТ ВСЕ! 🕺 ЭЛЬМАР В ДЕЛЕ 🔥 ЛЕЗГИНКА 1.0 // ОЦЕНИВАЙ УЛИКИ В КОММЕНТАХ 💬
         </div>
     </div>
 
-   
     <div id="lightbox" class="modal hidden">
         <span id="lb-close" class="lb-close">✕</span>
         <button id="lb-prev" class="lb-nav lb-prev">❮</button>
@@ -168,9 +163,8 @@
 
         <button id="lb-next" class="lb-nav lb-next">❯</button>
     </div>
-        
         <script src="auth.js"></script>
-        <script>
+    <script>
         const music = document.getElementById('bg-music');
         const muteBtn = document.getElementById('mute-btn');
         const volumeSlider = document.getElementById('volume-slider');
@@ -345,20 +339,3 @@
             if (!file) { alert('Сначала выбери фотку!'); return; }
             const caption = document.getElementById('photo-caption-input').value.trim() || 'Секретный материал';
             const author = document.getElementById('photo-author-input').value.trim();
-            const reader = new FileReader();
-        reader.onload = function(e) {
-const newId = 'user_photo_' + Date.now();
-appendPhotoCard(newId, e.target.result, caption, getCards().length + 1, author);
-refreshAllCardsUI();
-try {
-userPhotos.push({ id: newId, src: e.target.result, caption, author });
-localStorage.setItem('elmar_user_photos', JSON.stringify(userPhotos));
-} catch (err) {}
-photoInput.value = '';
-document.getElementById('photo-caption-input').value = '';
-fileChosen.innerText = 'Файл не выбран';
-};
-reader.readAsDataURL(file);
-});
-</body>
-</html>
